@@ -566,36 +566,56 @@
         valor: "seFomeComer",
         texto: "❓ Se fome > 30: Comer",
         classe: "condicao",
-        py: "if dra_ana.fome > 30:\n    dra_ana.comer()",
-        java: "if (draAna.fome > 30) {\n    draAna.comer();\n}",
-        c: "if (dra_ana_fome > 30) {\n    dra_ana_comer();\n}"
+        py: "if dra_ana.fome > 30:
+    dra_ana.comer()",
+        java: "if (draAna.fome > 30) {
+    draAna.comer();
+}",
+        c: "if (dra_ana_fome > 30) {
+    dra_ana_comer();
+}"
       },
       seEnergiaBaixa: {
         tipo: "condicao",
         valor: "seEnergiaBaixa",
         texto: "❓ Se energia < 35: Descansar",
         classe: "condicao",
-        py: "if dra_ana.energia < 35:\n    dra_ana.descansar()",
-        java: "if (draAna.energia < 35) {\n    draAna.descansar();\n}",
-        c: "if (dra_ana_energia < 35) {\n    dra_ana_descansar();\n}"
+        py: "if dra_ana.energia < 35:
+    dra_ana.descansar()",
+        java: "if (draAna.energia < 35) {
+    draAna.descansar();
+}",
+        c: "if (dra_ana_energia < 35) {
+    dra_ana_descansar();
+}"
       },
       enquantoEnergiaTreinar: {
         tipo: "loop",
         valor: "enquantoEnergiaTreinar",
         texto: "🔁 Enquanto energia >= 40: Treinar",
         classe: "loop",
-        py: "while dra_ana.energia >= 40:\n    dra_ana.treinar()",
-        java: "while (draAna.energia >= 40) {\n    draAna.treinar();\n}",
-        c: "while (dra_ana_energia >= 40) {\n    dra_ana_treinar();\n}"
+        py: "while dra_ana.energia >= 40:
+    dra_ana.treinar()",
+        java: "while (draAna.energia >= 40) {
+    draAna.treinar();
+}",
+        c: "while (dra_ana_energia >= 40) {
+    dra_ana_treinar();
+}"
       },
       repetir3Pesquisar: {
         tipo: "loop",
         valor: "repetir3Pesquisar",
         texto: "🔂 Repetir 3x: Pesquisar",
         classe: "loop",
-        py: "for _ in range(3):\n    dra_ana.pesquisar_artigo()",
-        java: "for (int i = 0; i < 3; i++) {\n    draAna.pesquisarArtigo();\n}",
-        c: "for (int i = 0; i < 3; i++) {\n    dra_ana_pesquisar_artigo();\n}"
+        py: "for _ in range(3):
+    dra_ana.pesquisar_artigo()",
+        java: "for (int i = 0; i < 3; i++) {
+    draAna.pesquisarArtigo();
+}",
+        c: "for (int i = 0; i < 3; i++) {
+    dra_ana_pesquisar_artigo();
+}"
       }
     };
 
@@ -612,7 +632,7 @@
           ACOES_CONDICOES_REPETICOES.seFomeComer,
           ACOES_CONDICOES_REPETICOES.seEnergiaBaixa
         ],
-        validar: (e) => e.local === "Casa" && e.fezExperimento && e.comeu && e.fome <= 30 && e.energia > 0 && e.tempo > 0
+        validar: (e) => e.local === "Casa" && e.fezExperimento && e.comeu && e.energia > 0 && e.tempo > 0
       },
       3: {
         missao: "Nível 3: Vá até Laboratório, faça o experimento, vá até Academia (Enquanto energia >= 40: Treinar) e chegue em Casa.",
@@ -642,6 +662,7 @@
       tempo: TEMPO_INICIAL,
       fezExperimento: false,
       treinou: false,
+      comeu: false,
       pesquisou: false
     };
 
@@ -706,6 +727,7 @@
         if (
           !existeCaminhoLivre(casa, lab, arvoresSet) ||
           !existeCaminhoLivre(lab, cozinha, arvoresSet) ||
+          !existeCaminhoLivre(cozinha, casa, arvoresSet) ||
           !existeCaminhoLivre(lab, academia, arvoresSet) ||
           !existeCaminhoLivre(academia, casa, arvoresSet)
         ) {
@@ -891,7 +913,8 @@
         lista.appendChild(li);
 
         if (bloco[linguagemAtual]) {
-          codigoGerado += bloco[linguagemAtual] + "\n";
+          codigoGerado += bloco[linguagemAtual] + "
+";
         }
       });
 
@@ -998,7 +1021,7 @@
             personagemEstado.tempo -= 30;
             falarLeo("Condição fome > 30 verdadeira: comeu na Cozinha.");
           } else {
-            falarLeo("Condição fome > 30 falsa.");
+            falarLeo("Condição fome > 30 falsa (fome <= 30).");
           }
         } else if (bloco.tipo === "condicao" && bloco.valor === "seEnergiaBaixa") {
           if (personagemEstado.energia < 35) {
@@ -1063,7 +1086,16 @@
           true
         );
       } else {
-        const msg = "A sequência rodou, mas faltou cumprir algum objetivo da missão.";
+        let msg = "A sequência rodou, mas faltou cumprir algum objetivo da missão.";
+        if (!personagemEstado.fezExperimento) {
+          msg = "Faltou fazer o experimento no Laboratório.";
+        } else if (nivelAtual === 2 && !personagemEstado.comeu) {
+          msg = "Faltou comer na Cozinha usando 'Se fome > 30: Comer' quando a fome estiver acima de 30.";
+        } else if (nivelAtual === 3 && !personagemEstado.treinou) {
+          msg = "Faltou treinar na Academia usando 'Enquanto energia >= 40: Treinar'.";
+        } else if (personagemEstado.local !== "Casa") {
+          msg = `A sequência terminou em ${personagemEstado.local}, mas a Dra. Ana precisa chegar em Casa.`;
+        }
         falarLeo(msg);
         mostrarModal("Quase lá!", msg, false);
       }
