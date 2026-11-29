@@ -612,7 +612,8 @@
           ACOES_CONDICOES_REPETICOES.seFomeComer,
           ACOES_CONDICOES_REPETICOES.seEnergiaBaixa
         ],
-        validar: (e) => e.local === "Casa" && e.fezExperimento && e.usouBlocoComer && e.energia > 0 && e.tempo > 0
+        // Aceita tanto usouBlocoComer quanto comeu (caso a condição tenha sido verdadeira)
+        validar: (e) => e.local === "Casa" && e.fezExperimento && (e.usouBlocoComer || e.comeu) && e.energia > 0 && e.tempo > 0
       },
       3: {
         missao: "Nível 3: Vá até Laboratório, faça o experimento, vá até Academia (Enquanto energia >= 40: Treinar) e chegue em Casa.",
@@ -625,6 +626,7 @@
         validar: (e) => e.local === "Casa" && e.fezExperimento && e.treinou && e.energia > 0 && e.tempo > 0
       }
     };
+
 
     let nivelAtual = 1;
     let locaisCoords = {};
@@ -845,7 +847,16 @@
         usouBlocoComer: false,
         pesquisou: false
       };
-      definirAlvoVisual("Laboratório");
+      // NÃO chamar definirAlvoVisual aqui para evitar recriar o tabuleiro
+      alvoSelecionado = "Laboratório";
+      document.getElementById("val-alvo").textContent = alvoSelecionado;
+      // Atualiza apenas a classe alvo-ativo sem recriar o tabuleiro
+      document.querySelectorAll(".celula.alvo-ativo").forEach(el => el.classList.remove("alvo-ativo"));
+      const coordAlvo = locaisCoords["Laboratório"];
+      if (coordAlvo) {
+        const cel = document.getElementById(`cel-${coordAlvo.r}-${coordAlvo.c}`);
+        if (cel) cel.classList.add("alvo-ativo");
+      }
       atualizarVisualPersonagem();
       atualizarStatus();
     }
@@ -1067,20 +1078,22 @@
           "Você completou a missão e viu como a lógica vira código!",
           true
         );
-      } else {
-        let msg = "A sequência rodou, mas faltou cumprir algum objetivo da missão.";
-        if (!personagemEstado.fezExperimento) {
-          msg = "Faltou fazer o experimento no Laboratório.";
-        } else if (nivelAtual === 2 && !personagemEstado.usouBlocoComer) {
-          msg = "Faltou ir até a Cozinha e usar o bloco '❓ Se fome > 30: Comer'.";
-        } else if (nivelAtual === 3 && !personagemEstado.treinou) {
-          msg = "Faltou treinar na Academia usando 'Enquanto energia >= 40: Treinar'.";
-        } else if (personagemEstado.local !== "Casa") {
-          msg = `A sequência terminou em ${personagemEstado.local}, mas a Dra. Ana precisa chegar em Casa.`;
+       } else {
+          let msg = "A sequência rodou, mas faltou cumprir algum objetivo da missão.";
+          if (!personagemEstado.fezExperimento) {
+            msg = "Faltou fazer o experimento no Laboratório.";
+          } else if (nivelAtual === 2 && !personagemEstado.usouBlocoComer && !personagemEstado.comeu) {
+            msg = "Faltou ir até a Cozinha e usar o bloco '❓ Se fome > 30: Comer'.";
+          } else if (nivelAtual === 2 && personagemEstado.usouBlocoComer && !personagemEstado.comeu) {
+            msg = "Você usou o bloco 'Se fome > 30: Comer', mas a fome estava ≤ 30. Faça o experimento antes de ir à Cozinha para aumentar a fome.";
+          } else if (nivelAtual === 3 && !personagemEstado.treinou) {
+            msg = "Faltou treinar na Academia usando 'Enquanto energia >= 40: Treinar'.";
+          } else if (personagemEstado.local !== "Casa") {
+            msg = `A sequência terminou em ${personagemEstado.local}, mas a Dra. Ana precisa chegar em Casa.`;
+          }
+          falarLeo(msg);
+          mostrarModal("Quase lá!", msg, false);
         }
-        falarLeo(msg);
-        mostrarModal("Quase lá!", msg, false);
-      }
 
       rodando = false;
       definirControlesBloqueados(false);
