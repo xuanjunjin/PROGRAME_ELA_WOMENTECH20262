@@ -612,7 +612,7 @@
           ACOES_CONDICOES_REPETICOES.seFomeComer,
           ACOES_CONDICOES_REPETICOES.seEnergiaBaixa
         ],
-        validar: (e) => e.local === "Casa" && e.fezExperimento && e.fome === 0 && e.energia > 0 && e.tempo > 0
+        validar: (e) => e.local === "Casa" && e.fezExperimento && e.comeu && e.fome <= 30 && e.energia > 0 && e.tempo > 0
       },
       3: {
         missao: "Nível 3: Vá até Laboratório, faça o experimento, vá até Academia (Enquanto energia >= 40: Treinar) e chegue em Casa.",
@@ -838,6 +838,7 @@
         tempo: TEMPO_INICIAL,
         fezExperimento: false,
         treinou: false,
+        comeu: false,
         pesquisou: false
       };
       definirAlvoVisual("Laboratório");
@@ -992,6 +993,7 @@
               break;
             }
             personagemEstado.fome = 0;
+            personagemEstado.comeu = true;
             personagemEstado.energia = Math.min(100, personagemEstado.energia + 15);
             personagemEstado.tempo -= 30;
             falarLeo("Condição fome > 30 verdadeira: comeu na Cozinha.");
