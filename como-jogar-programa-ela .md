@@ -1,4 +1,4 @@
-# 🧪 Como jogar **Programa Ela**
+# 🧪 Como jogar **Programa Ela** - Tutorial de Jogo
 
 Você ajuda a **Dra. Ana** (👩‍🔬) a cumprir a rotina do dia. Em vez de mover a personagem com o teclado, você **monta uma sequência de blocos** (um algoritmo) e depois clica em *Iniciar Dia* para ver a Dra. Ana executá-la.
 
