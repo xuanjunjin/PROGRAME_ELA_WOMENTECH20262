@@ -2,6 +2,11 @@
 
 Autores: Camila Huang, Xuanjun Jin
 
+Link do Jogo: (https://xuanjunjin.github.io/PROGRAME_ELA_WOMENTECH20262/)
+
+Códigos: (https://github.com/xuanjunjin/PROGRAME_ELA_WOMENTECH20262/tree/main)
+
+
 Você ajuda a **Dra. Ana** (👩‍🔬) a cumprir a rotina do dia. Em vez de mover a personagem com o teclado, você **monta uma sequência de blocos** (um algoritmo) e depois clica em *Iniciar Dia* para ver a Dra. Ana executá-la.
 
 ---
