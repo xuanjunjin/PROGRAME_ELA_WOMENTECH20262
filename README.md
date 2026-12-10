@@ -1,5 +1,7 @@
 # 👩‍🔬 Programa Ela – O Jogo
 
+Autores: Camila Huang, Xuanjun Jin
+
 > Um jogo que ensina a pensar como programadora, sem precisar programar.
 
 **Programa Ela** é um jogo educativo digital (web/PWA) de quebra-cabeça de lógica e programação em blocos. A jogadora ajuda a **Dra. Ana**, uma cientista, a organizar a rotina do dia usando blocos de comando, como faz uma programadora ao montar um algoritmo.
